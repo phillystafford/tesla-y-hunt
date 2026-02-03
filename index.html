@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Y Hunt (Ireland) — sortable shortlist</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111a33;
+      --panel2: #0f1630;
+      --text: #e9eefc;
+      --muted: #a9b4d6;
+      --accent: #7aa2ff;
+      --good: #39d98a;
+      --warn: #ffcc66;
+      --bad: #ff6b6b;
+      --border: rgba(255,255,255,0.12);
+    }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 800px at 10% 0%, #17214a 0%, var(--bg) 50%), var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 40px; }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.2px; }
+    p { margin: 8px 0; color: var(--muted); line-height: 1.45; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      margin-top: 14px;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filters label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 10px;
+      outline: none;
+    }
+    input::placeholder { color: rgba(233,238,252,0.35); }
+    .btn {
+      cursor: pointer;
+      user-select: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(122,162,255,0.35), rgba(122,162,255,0.15));
+      border: 1px solid rgba(122,162,255,0.5);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; overflow: hidden; border-radius: 12px; }
+    thead th {
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 10px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+    }
+    thead th button {
+      all: unset;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    thead th button:hover { color: var(--text); }
+    tbody td {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: rgba(122,162,255,0.06); }
+    .pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      margin-right: 6px;
+    }
+    .score {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+    .score.good { border-color: rgba(57,217,138,0.5); color: var(--good); }
+    .score.warn { border-color: rgba(255,204,102,0.6); color: var(--warn); }
+    .score.bad { border-color: rgba(255,107,107,0.6); color: var(--bad); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .foot { margin-top: 16px; font-size: 12px; color: rgba(233,238,252,0.55); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+    @media (max-width: 960px) {
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Model Y Hunt (Ireland)</h1>
+    <p>
+      A tiny offline-friendly “single page app” that loads <span class="mono">cars.json</span> and renders a sortable shortlist.
+      Open this file locally, or enable GitHub Pages later if you want a shareable URL.
+    </p>
+
+    <div class="card">
+      <div class="filters">
+        <div>
+          <label for="q">Search</label>
+          <input id="q" placeholder="e.g. 2022, Long Range, Cork…" />
+        </div>
+        <div>
+          <label for="maxPrice">Max price (€)</label>
+          <input id="maxPrice" type="number" placeholder="e.g. 35000" />
+        </div>
+        <div>
+          <label for="maxKm">Max mileage (km)</label>
+          <input id="maxKm" type="number" placeholder="e.g. 60000" />
+        </div>
+        <div>
+          <label for="trim">Trim</label>
+          <select id="trim">
+            <option value="">Any</option>
+            <option>RWD</option>
+            <option>Long Range AWD</option>
+            <option>Performance</option>
+          </select>
+        </div>
+        <div>
+          <label for="seller">Seller</label>
+          <select id="seller">
+            <option value="">Any</option>
+            <option>Dealer</option>
+            <option>Private</option>
+          </select>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th><button data-sort="score">Rank ▾</button></th>
+            <th><button data-sort="year">Year</button></th>
+            <th>Listing</th>
+            <th><button data-sort="price_eur">Price</button></th>
+            <th><button data-sort="mileage_km">Mileage</button></th>
+            <th>Warranty</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="foot">
+        <div>Scoring is a simple heuristic: lower price + lower mileage + newer year = higher score. Treat as triage, not truth.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      cars: [],
+      sortKey: 'score',
+      sortDir: 'desc',
+    };
+
+    const fmtEur = (n) => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    const fmtKm = (n) => new Intl.NumberFormat('en-IE').format(Math.round(n));
+
+    function scoreCar(c) {
+      // Heuristic weights: price (40), mileage (30), year (30)
+      // Normalize within rough bands for Ireland used market.
+      const price = c.price_eur ?? 0;
+      const km = c.mileage_km ?? 0;
+      const year = c.year ?? 0;
+
+      const priceScore = clamp(1 - (price - 25000) / (45000 - 25000), 0, 1); // 25k..45k
+      const kmScore = clamp(1 - (km - 0) / (120000 - 0), 0, 1);            // 0..120k
+      const yearScore = clamp((year - 2020) / (2026 - 2020), 0, 1);         // 2020..2026
+
+      const total = (priceScore * 40) + (kmScore * 30) + (yearScore * 30);
+      return Math.round(total);
+    }
+
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+    function scoreClass(score) {
+      if (score >= 78) return 'good';
+      if (score >= 60) return 'warn';
+      return 'bad';
+    }
+
+    function applyFilters(cars) {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const maxPrice = Number(document.getElementById('maxPrice').value || NaN);
+      const maxKm = Number(document.getElementById('maxKm').value || NaN);
+      const trim = document.getElementById('trim').value;
+      const seller = document.getElementById('seller').value;
+
+      return cars.filter(c => {
+        if (q) {
+          const hay = [c.title, c.location, c.trim, c.warranty_text, c.seller_type, c.source].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (!Number.isNaN(maxPrice) && c.price_eur > maxPrice) return false;
+        if (!Number.isNaN(maxKm) && c.mileage_km > maxKm) return false;
+        if (trim && c.trim !== trim) return false;
+        if (seller && c.seller_type !== seller) return false;
+        return true;
+      });
+    }
+
+    function sortCars(cars) {
+      const { sortKey, sortDir } = state;
+      const dir = sortDir === 'asc' ? 1 : -1;
+
+      return [...cars].sort((a, b) => {
+        const av = a[sortKey];
+        const bv = b[sortKey];
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === 'string') return av.localeCompare(bv) * dir;
+        return (av - bv) * dir;
+      });
+    }
+
+    function render() {
+      const tbody = document.getElementById('rows');
+      const filtered = applyFilters(state.cars);
+      const sorted = sortCars(filtered);
+
+      tbody.innerHTML = '';
+      for (const c of sorted) {
+        const tr = document.createElement('tr');
+        const score = c.score;
+
+        tr.innerHTML = `
+          <td><span class="score ${scoreClass(score)}">${score}</span></td>
+          <td>${c.year ?? ''}</td>
+          <td>
+            <div style="font-weight:600; margin-bottom:6px;">${escapeHtml(c.title)}</div>
+            <div>
+              <span class="pill">${escapeHtml(c.trim || '—')}</span>
+              <span class="pill">${escapeHtml(c.seller_type || '—')}</span>
+              <span class="pill">${escapeHtml(c.location || '—')}</span>
+            </div>
+            <div style="margin-top:8px; font-size:12px; color: rgba(233,238,252,0.6)">
+              <span class="mono">${escapeHtml(c.source || '')}</span> · <a href="${c.url}" target="_blank" rel="noreferrer">open listing</a>
+            </div>
+          </td>
+          <td>${fmtEur(c.price_eur)}</td>
+          <td>${fmtKm(c.mileage_km)} km</td>
+          <td>${escapeHtml(c.warranty_text || '')}</td>
+          <td>${escapeHtml(c.notes || '')}</td>
+        `;
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[s]));
+    }
+
+    async function main() {
+      const res = await fetch('./cars.json', { cache: 'no-store' });
+      const cars = await res.json();
+      state.cars = cars.map(c => ({ ...c, score: scoreCar(c) }));
+      render();
+
+      // Wire up controls
+      for (const el of ['q','maxPrice','maxKm','trim','seller']) {
+        document.getElementById(el).addEventListener('input', render);
+        document.getElementById(el).addEventListener('change', render);
+      }
+      document.getElementById('reset').addEventListener('click', () => {
+        document.getElementById('q').value = '';
+        document.getElementById('maxPrice').value = '';
+        document.getElementById('maxKm').value = '';
+        document.getElementById('trim').value = '';
+        document.getElementById('seller').value = '';
+        state.sortKey = 'score';
+        state.sortDir = 'desc';
+        render();
+      });
+
+      document.querySelectorAll('thead button[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sort');
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = (key === 'price_eur' || key === 'mileage_km' || key === 'year') ? 'asc' : 'desc';
+          }
+          render();
+        });
+      });
+    }
+
+    main().catch(err => {
+      document.getElementById('rows').innerHTML = `<tr><td colspan="7">Failed to load cars.json: ${escapeHtml(err.message)}</td></tr>`;
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
